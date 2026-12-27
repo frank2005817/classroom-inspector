@@ -1,0 +1,25 @@
+# 忽略本地大容量成品包与训练数据集（请通过 GitHub Releases 分发）
+教室状态巡检器/
+new_images1/
+
+# 压缩包与全部分卷
+*.zip
+*.z[0-9][0-9]
+*.7z
+*.rar
+
+# 二进制可执行文件、模型权重、视频与本地数据库
+*.exe
+*.onnx
+*.pt
+*.db
+*.db-wal
+*.db-shm
+*.mp4
+
+# 环境、缓存与日志
+.env
+__pycache__/
+.DS_Store
+Thumbs.db
+*.log

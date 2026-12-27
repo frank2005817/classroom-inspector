@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="d1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClassGuard · 教室状态巡检器 v4.0 — 智慧教室状态智能巡检中台</title>
+  <meta name="description" content="教室状态巡检器 v4.0（ClassGuard）：Windows 独立绿色免安装 AI 教室巡检中台。支持 13 类教室设备状态识别、4 帧光流风扇确认、按需 RTSP 拉流与局域网/远程手机共享看板。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230D9488'/%3E%3Crect x='8' y='10' width='16' height='12' rx='2.5' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+  <!-- ================= STICKY TOP NAVBAR (WORKBUDDY PROPORTIONS) ================= -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand" aria-label="ClassGuard 教室状态巡检器">
+        <span class="brand-mark">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 8V6a2 2 0 0 1 2-2h2" />
+            <path d="M16 4h2a2 2 0 0 1 2 2v2" />
+            <path d="M20 16v2a2 2 0 0 1-2 2h-2" />
+            <path d="M8 20H6a2 2 0 0 1-2-2v-2" />
+            <rect x="7.5" y="8.5" width="9" height="7" rx="1.6" />
+            <circle cx="12" cy="12" r="1.4" fill="#FFFFFF" stroke="none" />
+          </svg>
+        </span>
+        <span class="brand-words">
+          <span class="brand-en">CLASSGUARD</span>
+          <span class="brand-cn">教室状态巡检器</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#top" class="nav-link active" data-nav="top">首页</a>
+        <a href="#showcase" class="nav-link" data-nav="showcase">交互中台 <span class="nav-pill-tag">v4.0</span></a>
+        <a href="#features" class="nav-link" data-nav="features">核心能力</a>
+        <a href="#classes" class="nav-link" data-nav="classes">13类识别</a>
+        <a href="#architecture" class="nav-link" data-nav="architecture">多端架构</a>
+        <a href="#download" class="nav-link" data-nav="download">下载部署</a>
+        <a href="#faq" class="nav-link" data-nav="faq">常见问题</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="palette-dots" role="group" aria-label="快速切换主题色">
+          <button class="p-dot active" data-theme-trigger="d1" style="background:#0D9488;color:#0D9488" title="D1 碧玉青翠" aria-label="D1 碧玉青翠"></button>
+          <button class="p-dot" data-theme-trigger="d2" style="background:#4F46E5;color:#4F46E5" title="D2 学院深靛" aria-label="D2 学院深靛"></button>
+          <button class="p-dot" data-theme-trigger="d3" style="background:#EA580C;color:#EA580C" title="D3 暖砂石墨" aria-label="D3 暖砂石墨"></button>
+        </div>
+
+        <button class="nav-dl-btn" id="navDownloadBtn" type="button">
+          <span>下载</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4v11" />
+            <path d="m7.5 11.5 4.5 4.5 4.5-4.5" />
+            <path d="M5 20h14" />
+          </svg>
+        </button>
+
+        <a href="https://github.com/frank2005817/classroom-inspector" target="_blank" rel="noopener noreferrer" class="nav-gh-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05A9.34 9.34 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="打开菜单" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#top">首页</a>
+    <a href="#showcase">交互中台 v4.0</a>
+    <a href="#features">核心能力</a>
+    <a href="#classes">13 类识别矩阵</a>
+    <a href="#architecture">本地 / 局域网 / 远程架构</a>
+    <a href="#download">下载与部署</a>
+    <a href="#faq">常见问题</a>
+    <a href="https://github.com/frank2005817/classroom-inspector" target="_blank" rel="noopener noreferrer">GitHub 源码仓库 ↗</a>
+  </div>
+
+  <!-- ================= HERO SECTION (WORKBUDDY SIGNATURE COMPOSITION) ================= -->
+  <section class="hero" id="top">
+    <div class="hero-ambient-cloud" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <h1 class="hero-lockup" aria-label="ClassGuard 教室状态巡检器">
+        <span>Class</span>
+        <span class="hero-icon-pill" aria-hidden="true">
+          <svg viewBox="0 0 44 32" fill="none">
+            <path d="M6 10.5V7.5A2.5 2.5 0 0 1 8.5 5H12" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M32 5h3.5A2.5 2.5 0 0 1 38 7.5v3" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M38 21.5v3A2.5 2.5 0 0 1 35.5 27H32" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M12 27H8.5A2.5 2.5 0 0 1 6 24.5v-3" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
+            <rect x="12.5" y="9.5" width="19" height="13" rx="3.5" fill="#FFFFFF" fill-opacity="0.20" stroke="#FFFFFF" stroke-width="2.2" />
+            <circle cx="22" cy="16" r="3.4" fill="#FFFFFF" />
+          </svg>
+        </span>
+        <span>Guard</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        ClassGuard 教室状态巡检器 v4.0 是全场景校园 AI 巡检中台。直连既有 RTSP 监控或本地照片视频，毫秒级识别 13 类教室设备状态，100% 本地推理零上云，解压双击即用。
+      </p>
+
+      <div class="hero-cta-block">
+        <div class="cta-anchor">
+          <span class="cta-yellow-badge">
+            <span>v4.0 离线免装版</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="#111827" aria-hidden="true">
+              <path d="M12 1.5 14.9 9.1 22.5 12 14.9 14.9 12 22.5 9.1 14.9 1.5 12 9.1 9.1 12 1.5Z" />
+            </svg>
+          </span>
+          <button class="btn-hero-primary" id="heroDownloadBtn" type="button">
+            <span>立即下载 教室状态巡检器</span>
+          </button>
+        </div>
+
+        <div class="hero-sub-links">
+          <a href="#showcase" class="hero-text-link">
+            <span>在线体验交互中台</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <span class="hero-link-sep" aria-hidden="true"></span>
+          <button class="hero-text-link" id="heroMobilePreviewBtn" type="button">
+            <span>手机共享看板预览</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Outside interactive control bar directly above the floating macOS window -->
+      <div class="showcase-toolbar-outside" id="showcase">
+        <div class="showcase-hint">
+          <span class="live-pulse-dot" aria-hidden="true"></span>
+          <span>实机交互中台 · 点击热力图教室或复核按钮实时体验</span>
+        </div>
+        <div class="theme-pill-group" role="group" aria-label="风格 D 三套配色方案">
+          <button class="theme-btn active" data-theme-trigger="d1" type="button">
+            <span class="sw-dot" style="background:#0D9488"></span>D1 碧玉青翠
+          </button>
+          <button class="theme-btn" data-theme-trigger="d2" type="button">
+            <span class="sw-dot" style="background:#4F46E5"></span>D2 学院深靛
+          </button>
+          <button class="theme-btn" data-theme-trigger="d3" type="button">
+            <span class="sw-dot" style="background:#EA580C"></span>D3 暖砂石墨
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= FLOATING macOS APPLICATION SHOWCASE WINDOW ================= -->
+      <div class="macos-window" id="macosWindow" aria-label="智慧教室状态智能巡检中台交互演示">
+        <!-- LEFT DEEP NAVIGATION RAIL (STYLE D) -->
+        <aside class="app-rail">
+          <div class="macos-dots-bar">
+            <div class="macos-dots" aria-hidden="true">
+              <span class="m-dot red"></span>
+              <span class="m-dot yellow"></span>
+              <span class="m-dot green"></span>
+            </div>
+            <span class="rail-port-chip num">:8765</span>
+          </div>
+
+          <div class="rail-brand-block">
+            <div class="rail-logo-sq">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2">
+                <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+              </svg>
+            </div>
+            <div>
+              <div class="rail-title">智慧教室巡检</div>
+              <div class="rail-sub">校园监控告警中台 v4.0</div>
+            </div>
+          </div>
+
+          <div class="rail-sec-label"><span>监控中台</span></div>
+          <nav class="rail-nav" aria-label="中台功能导航">
+            <button class="rail-item active" data-view="overview" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /></svg>
+              <span>全校总览大屏</span>
+              <span class="rail-badge-alert num" id="railAbnormalBadge">3</span>
+            </button>
+            <button class="rail-item" data-view="live" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z" /><rect x="1" y="5" width="15" height="14" rx="2" /></svg>
+              <span>实时监控查看</span>
+              <span class="rail-tag num" id="railLiveRoomTag">A301</span>
+            </button>
+            <button class="rail-item" data-view="channels" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg>
+              <span>教室通道管理</span>
+              <span class="rail-tag num">24</span>
+            </button>
+            <button class="rail-item" data-view="alerts" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" /></svg>
+              <span>告警与推送</span>
+              <span class="rail-tag num" id="railAuditBadge">4</span>
+            </button>
+          </nav>
+
+          <div class="plugin-nav-wrap" id="pluginNavWrap">
+            <div class="rail-sec-label">
+              <span>离线测试插件</span>
+              <span class="rail-plugin-chip">offline_lab</span>
+            </div>
+            <nav class="rail-nav" aria-label="离线插件导航">
+              <button class="rail-item" data-view="photos" type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><path d="m21 15-5-5L5 21" /></svg>
+                <span>照片批量巡检</span>
+                <span class="rail-tag">可拔除</span>
+              </button>
+              <button class="rail-item" data-view="videos" type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3" /></svg>
+                <span>视频文件巡检</span>
+                <span class="rail-tag">可拔除</span>
+              </button>
+            </nav>
+          </div>
+
+          <div class="rail-foot">
+            <div class="engine-mini-card">
+              <div class="engine-row-top">
+                <span style="display:inline-flex;align-items:center;gap:6px">
+                  <span style="width:7px;height:7px;border-radius:50%;background:#10B981;box-shadow:0 0 8px rgba(16,185,129,0.8)"></span>
+                  <span>后台引擎在线</span>
+                </span>
+                <span class="num" style="font-size:10px;color:var(--rail-sub)" id="railEngineTag">GPU .pt</span>
+              </div>
+              <div class="engine-row-sub" id="railEngineStatus">YOLO26n · 13类含风扇 · 轮巡中</div>
+            </div>
+            <button class="rail-foot-btn" id="togglePluginBtn" type="button">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22v-5" /><path d="M9 8V2" /><path d="M15 8V2" /><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" /></svg>
+              <span id="togglePluginLabel">模拟拔除测试插件</span>
+            </button>
+            <button class="rail-foot-btn" id="railMobileBtn" type="button">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="5" y="2" width="14" height="20" rx="2" /><line x1="12" y1="18" x2="12.01" y2="18" /></svg>
+              <span>手机 / 远程共享看板</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- RIGHT BRIGHT BENTO WORKSPACE -->
+        <div class="app-main">
+          <div class="app-topbar">
+            <div class="app-crumb">
+              <div class="app-page-title">
+                <span id="wbPageTitle">全校教室状态总览</span>
+                <span class="chip chip-ok" id="wbModeChip" style="display:none">纯净生产模式</span>
+              </div>
+              <span class="app-page-sub" id="wbPageSub">A 栋教学楼 · 24 间教室后台分片轮巡中（本轮耗时 18.4s）</span>
+            </div>
+            <div class="app-top-actions">
+              <button class="wb-btn-soft" id="btnCopySummary" type="button">复制群通报</button>
+              <button class="wb-btn-soft" id="btnExportHtml" type="button">导出离线报告</button>
+              <button class="wb-btn-brand" id="btnRunSweep" type="button">立即全楼巡检</button>
+            </div>
+          </div>
+
+          <!-- VIEW 1: CAMPUS OVERVIEW -->
+          <div class="app-view active" id="view-overview">
+            <div class="wb-kpi-grid">
+              <div class="wb-kpi">
+                <div class="wb-kpi-top"><span>在线监控教室</span><span class="chip chip-ok">100% 在线</span></div>
+                <div class="wb-kpi-val num">24 <span style="font-size:12px;font-weight:600;color:var(--ink-4)">/ 24 间</span></div>
+                <div class="wb-kpi-foot"><span>海康 / 大华 / 宇视</span><span class="num" style="color:var(--ok-text)">16 Mbps</span></div>
+              </div>
+              <div class="wb-kpi is-alert clickable-kpi" id="kpiAlertCard" role="button" tabindex="0" title="点击直达异常教室实时监控">
+                <div class="wb-kpi-top"><span style="color:var(--alert-text)">当前未关闭异常</span><span class="chip chip-alert" id="kpiAlertTag">需处理</span></div>
+                <div class="wb-kpi-val num" style="color:var(--alert)"><span id="kpiAbnormalVal">3</span> <span style="font-size:12px;font-weight:600">间</span></div>
+                <div class="wb-kpi-foot"><span id="kpiAbnormalBreakdown">门 · 灯 · 投影 · 空调 · 风扇</span><span id="kpiAbnormalAction" style="color:var(--alert-text);font-weight:700">已推值班群</span></div>
+              </div>
+              <div class="wb-kpi clickable-kpi" id="kpiWarnCard" role="button" tabindex="0" title="点击直达待人工复核教室">
+                <div class="wb-kpi-top"><span>疑似待人工复核</span><span class="chip chip-warn" id="kpiWarnTag">人工确认</span></div>
+                <div class="wb-kpi-val num" style="color:var(--warn)"><span id="kpiWarnVal">1</span> <span style="font-size:12px;font-weight:600">间</span></div>
+                <div class="wb-kpi-foot"><span id="kpiWarnHint">A404 风扇光流临界</span><span id="kpiWarnAction" style="color:var(--warn-text);font-weight:700">点击复核</span></div>
+              </div>
+              <div class="wb-kpi">
+                <div class="wb-kpi-top"><span>本轮全校轮巡耗时</span><span class="chip chip-brand">GPU Batch</span></div>
+                <div class="wb-kpi-val num" style="color:var(--brand)" id="kpiCycleVal">18.4<span style="font-size:13px">s</span></div>
+                <div class="wb-kpi-foot"><span>难例库累计 <strong class="num" id="kpiHardCount">12</strong> 条</span><span class="num">二次复检已开</span></div>
+              </div>
+            </div>
+
+            <div class="overview-grid">
+              <div class="wb-card" style="display:flex;flex-direction:column;min-height:0">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                  <div>
+                    <strong style="font-size:13.5px">优先处理异常教室（二次复检已确认）</strong>
+                    <div style="font-size:11px;color:var(--ink-3)">点击任意教室立即按需拉起实时监控画面与 5 项复核面板</div>
+                  </div>
+                  <span class="chip chip-muted num" id="overviewIssueCount">共 4 间待关注</span>
+                </div>
+                <div class="alarm-list" id="overviewAlarmList"></div>
+              </div>
+
+              <div class="wb-card" style="display:flex;flex-direction:column;min-height:0">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                  <div>
+                    <strong style="font-size:13.5px">A 栋楼层状态热力矩阵（24 间）</strong>
+                    <div style="font-size:11px;color:var(--ink-3)">绿=全部关好 · 红=异常 · 黄=待复核（点击直达实时画面）</div>
+                  </div>
+                  <span class="chip chip-ok num" id="overviewOkBadge">20 间正常</span>
+                </div>
+                <div class="floor-matrix-wrap" id="floorMatrix"></div>
+                <div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--wb-border);display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--ink-3)">
+                  <span>可扩展至 200+ 教室 · 正常房间支持折叠报告</span>
+                  <span class="num" id="lastSweepStamp">本轮更新 21:30:18</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIEW 2: LIVE MONITOR WORKBENCH -->
+          <div class="app-view" id="view-live">
+            <div class="live-grid">
+              <div class="stage-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+                  <div style="display:flex;align-items:center;gap:8px">
+                    <select class="room-select num" id="liveRoomSelect" aria-label="切换教室"></select>
+                    <span class="chip chip-alert" id="liveRoomStatusChip">异常未处理</span>
+                    <strong style="font-size:13px" id="liveRoomSummary">门未关 · 照明灯未关 · 风扇运行中</strong>
+                  </div>
+                  <span class="num" style="font-size:11px;color:var(--ink-3)" id="liveStreamMeta">RTSP H.265 1080P · 0.68 Mbps</span>
+                </div>
+
+                <div class="video-box" id="liveVideoBox">
+                  <div class="video-hud-bar">
+                    <div class="hud-pill" id="liveHudLeft">
+                      <span style="width:7px;height:7px;border-radius:50%;background:#10B981;flex-shrink:0"></span>
+                      <span>按需实时直播中 · 关页自动断流省带宽</span>
+                    </div>
+                    <div class="hud-pill-right is-alert" id="liveHudRight">持续 14s · 已留证</div>
+                  </div>
+                  <div class="video-svg-frame">
+                    <div id="liveSvgContainer" style="width:100%;height:100%"></div>
+                    <div class="stream-paused-overlay" id="streamPausedOverlay" style="display:none">
+                      <strong style="font-size:15px">已关闭实时画面并释放 RTSP 带宽</strong>
+                      <span class="num" style="font-size:12px;color:#94A3B8">当前单路码率 0.00 Mbps · 后台仍保持定时低耗轮巡</span>
+                      <button class="wb-btn-brand" id="btnResumeStream" type="button">重新按需拉流</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stage-bar">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                    <button class="wb-btn-brand" id="btnToggleStream" type="button">停止直播省带宽</button>
+                    <button class="wb-btn-soft active-toggle" id="btnToggleBoxes" type="button">检测框</button>
+                    <button class="wb-btn-soft" id="btnToggleRoi" type="button">ROI 区域</button>
+                    <button class="wb-btn-soft" id="btnToggleFanZone" type="button">风扇光流区</button>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:6px">
+                    <button class="wb-btn-soft" id="btnRecordMp4" type="button">录制 MP4</button>
+                    <button class="wb-btn-soft" id="btnSnapshot" type="button">抓拍取证</button>
+                    <button class="wb-btn-soft" id="btnDismissRoom" type="button">消警</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="wb-card review-panel">
+                <div style="display:flex;align-items:center;justify-content:space-between">
+                  <strong style="font-size:13.5px">设备状态人工复核</strong>
+                  <span class="chip chip-muted num" id="liveDeviceCountChip">3 异常 · 3 正常</span>
+                </div>
+                <div id="liveDeviceStack" style="display:flex;flex-direction:column;gap:8px"></div>
+                <div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--wb-border);display:flex;gap:7px">
+                  <button class="wb-btn-soft" id="btnResetRoom" style="flex:1;justify-content:center" type="button">恢复演示状态</button>
+                  <button class="wb-btn-brand" id="btnBackOverview" style="flex:1;justify-content:center" type="button">返回总览</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIEW 3: CHANNEL MANAGEMENT -->
+          <div class="app-view" id="view-channels">
+            <div class="wb-card" style="display:flex;flex-direction:column;gap:10px">
+              <div class="ch-toolbar">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                  <div class="seg-pills" id="channelFloorFilter">
+                    <button class="seg-btn active" data-floor="all" type="button">全部 (24)</button>
+                    <button class="seg-btn" data-floor="4F" type="button">4F</button>
+                    <button class="seg-btn" data-floor="3F" type="button">3F</button>
+                    <button class="seg-btn" data-floor="2F" type="button">2F</button>
+                    <button class="seg-btn" data-floor="1F" type="button">1F</button>
+                  </div>
+                  <input type="text" class="ch-search" id="channelSearchInput" placeholder="搜索房号，如 A301" aria-label="搜索教室编号" />
+                </div>
+                <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+                  <div class="seg-pills" id="brandTemplateSwitcher">
+                    <button class="seg-btn active" data-brand="hik" type="button">海康模板</button>
+                    <button class="seg-btn" data-brand="dahua" type="button">大华模板</button>
+                    <button class="seg-btn" data-brand="uniview" type="button">宇视模板</button>
+                  </div>
+                  <button class="wb-btn-brand" id="btnOnvifScan" type="button">ONVIF 一键扫描</button>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--ink-3);background:var(--wb-soft);padding:7px 11px;border-radius:8px;border:1px solid var(--wb-border)">
+                <span>当前 RTSP 路径模板：<code class="num" id="rtspTemplatePreview" style="color:var(--brand);font-weight:700">rtsp://admin:***@10.20.&lt;floor&gt;.&lt;id&gt;:554/Streaming/Channels/101</code></span>
+                <span id="onvifStatusText" class="num" style="color:var(--ok-text);font-weight:600">24 路在线 · 平均延迟 18 ms</span>
+              </div>
+            </div>
+
+            <div class="ch-table-wrap">
+              <table class="ch-table">
+                <thead>
+                  <tr>
+                    <th>教室编号</th>
+                    <th>楼层</th>
+                    <th>品牌模板</th>
+                    <th>RTSP 通道（脱敏）</th>
+                    <th>编码 / 按需码率</th>
+                    <th>当前状态</th>
+                    <th>快捷操作</th>
+                  </tr>
+                </thead>
+                <tbody id="channelTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- VIEW 4: ALERTS & PUSH -->
+          <div class="app-view" id="view-alerts">
+            <div class="alerts-grid">
+              <div class="wb-card" style="display:flex;flex-direction:column;gap:10px">
+                <strong style="font-size:13.5px">群机器人推送与防误报策略</strong>
+                <div class="switch-row">
+                  <div>
+                    <div style="font-size:12.5px;font-weight:700">企业微信值班群机器人</div>
+                    <div class="num" style="font-size:10.5px;color:var(--ink-3)">qyapi.weixin.qq.com/.../send?key=******</div>
+                  </div>
+                  <button class="toggle-sw on" data-policy="wecom" role="switch" aria-checked="true" type="button" aria-label="切换企业微信推送"></button>
+                </div>
+                <div class="switch-row">
+                  <div>
+                    <div style="font-size:12.5px;font-weight:700">钉钉教务群机器人</div>
+                    <div class="num" style="font-size:10.5px;color:var(--ink-3)">oapi.dingtalk.com/.../send?token=******</div>
+                  </div>
+                  <button class="toggle-sw on" data-policy="dingtalk" role="switch" aria-checked="true" type="button" aria-label="切换钉钉推送"></button>
+                </div>
+                <div class="switch-row">
+                  <div>
+                    <div style="font-size:12.5px;font-weight:700">连续 2 轮二次复检确认</div>
+                    <div style="font-size:11px;color:var(--ink-3)">间隔 30s 二次确认后再推送，压低偶发误报</div>
+                  </div>
+                  <button class="toggle-sw on" data-policy="recheck" role="switch" aria-checked="true" type="button" aria-label="切换二次复检"></button>
+                </div>
+                <div class="switch-row">
+                  <div>
+                    <div style="font-size:12.5px;font-weight:700">风扇 4 帧光流旋转核验</div>
+                    <div style="font-size:11px;color:var(--ink-3)">绕中心旋转光流一致才报警，抗路人干扰</div>
+                  </div>
+                  <button class="toggle-sw on" data-policy="fanflow" role="switch" aria-checked="true" type="button" aria-label="切换风扇光流核验"></button>
+                </div>
+                <button class="wb-btn-brand" id="btnSendTestPush" style="justify-content:center;margin-top:auto" type="button">发送测试通报至值班群</button>
+              </div>
+
+              <div class="wb-card" style="display:flex;flex-direction:column;min-height:0">
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+                  <strong style="font-size:13.5px">实时审计与难例样本库回流</strong>
+                  <div class="seg-pills" id="auditFilterPills">
+                    <button class="seg-btn active" data-audit-filter="all" type="button">全部</button>
+                    <button class="seg-btn" data-audit-filter="push" type="button">机器人推送</button>
+                    <button class="seg-btn" data-audit-filter="confirm" type="button">人工确认</button>
+                    <button class="seg-btn" data-audit-filter="hard" type="button">难例库 (<span id="auditHardBadge">12</span>)</button>
+                  </div>
+                </div>
+                <div class="audit-feed" id="auditFeedList"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIEW 5: PHOTO BATCH INSPECTION (REMOVABLE PLUGIN: plugins/offline_lab) -->
+          <div class="app-view" id="view-photos">
+            <div class="wb-card" style="display:flex;flex-direction:column;gap:9px">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                  <button class="wb-btn-brand" id="btnPhotoAdd" type="button">+ 导入照片</button>
+                  <button class="wb-btn-soft" id="btnPhotoDetect" type="button">批量检测</button>
+                  <button class="wb-btn-soft" id="btnPhotoExportCsv" type="button">导出 results.csv (UTF-8 BOM)</button>
+                  <button class="wb-btn-soft" id="btnPhotoPrev" type="button">上一张</button>
+                  <button class="wb-btn-soft" id="btnPhotoNext" type="button">下一张</button>
+                </div>
+                <div class="seg-pills" id="photoEngineSwitch">
+                  <button class="seg-btn" data-eng="onnx" type="button">best.onnx · CPU (42ms)</button>
+                  <button class="seg-btn active" data-eng="pt" type="button">best.pt · GPU (9ms)</button>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:6px;border-top:1px solid var(--wb-border)">
+                <label class="slider-inline">
+                  <span>最低置信度</span>
+                  <input type="range" id="photoConfSlider" min="0.25" max="0.95" step="0.05" value="0.50" />
+                  <strong class="num" id="photoConfVal" style="color:var(--brand)">0.50</strong>
+                </label>
+                <label class="slider-inline">
+                  <span>互斥容差</span>
+                  <input type="range" id="photoMutexSlider" min="0.05" max="0.40" step="0.05" value="0.15" />
+                  <strong class="num" id="photoMutexVal">0.15</strong>
+                </label>
+                <div class="slider-inline">
+                  <span>推理尺寸</span>
+                  <div class="seg-pills" id="photoImgSizePills">
+                    <button class="seg-btn active" data-size="640" type="button">640</button>
+                    <button class="seg-btn" data-size="960" type="button">960</button>
+                    <button class="seg-btn" data-size="1280" type="button">1280</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="photo-layout">
+              <div class="wb-card sample-list" id="photoSampleList"></div>
+              <div class="wb-card" style="display:flex;flex-direction:column;gap:9px;min-height:0">
+                <div style="display:flex;align-items:center;justify-content:space-between">
+                  <strong class="num" style="font-size:12.5px" id="photoCurrentTitle">A301_晚自习清场.jpg</strong>
+                  <span class="chip chip-brand num" id="photoDetectStats">已检出 3 项异常 · 拖动置信度实时过滤</span>
+                </div>
+                <div style="flex:1;min-height:220px;border-radius:11px;overflow:hidden;background:#131B29;display:flex;align-items:center;justify-content:center" id="photoCanvasBox"></div>
+                <div class="num" style="font-size:11px;background:var(--wb-soft);border:1px solid var(--wb-border);padding:8px 10px;border-radius:9px;color:var(--ink-2);overflow-x:auto;white-space:nowrap" id="photoCsvPreview">
+                  CSV 预览: filename,room,status,abnormal_items,max_conf,engine → A301_晚自习清场.jpg,A301,ABNORMAL,door_open|light_on|fan,0.93,best.pt
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIEW 6: VIDEO & DROIDCAM INSPECTION (REMOVABLE PLUGIN: plugins/offline_lab) -->
+          <div class="app-view" id="view-videos">
+            <div class="wb-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+              <div class="seg-pills" id="videoModeSwitch">
+                <button class="seg-btn active" data-vmode="file" type="button">离线视频拖放巡检</button>
+                <button class="seg-btn" data-vmode="cam" type="button">USB / DroidCam 手机摄像头</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:7px">
+                <span class="chip chip-brand num" id="videoSourceBadge">A301_巡逻实拍_00m42s.mp4</span>
+                <button class="wb-btn-soft" id="btnVideoSwitchClip" type="button">切换示例源</button>
+              </div>
+            </div>
+
+            <div class="live-grid">
+              <div class="stage-card">
+                <div class="video-box" id="videoStageBox">
+                  <div class="video-hud-bar">
+                    <div class="hud-pill" id="videoHudLeft">
+                      <span style="width:7px;height:7px;border-radius:50%;background:#10B981;flex-shrink:0"></span>
+                      <span id="videoHudLabel">时间轴关键帧检测 · 30 FPS · 11 ms</span>
+                    </div>
+                    <div class="hud-pill-right is-alert" id="videoHudTime">00:18 / 00:42</div>
+                  </div>
+                  <div class="video-svg-frame">
+                    <div id="videoSvgContainer" style="width:100%;height:100%"></div>
+                  </div>
+                </div>
+                <div class="stage-bar" style="flex-direction:column;align-items:stretch;gap:7px">
+                  <input type="range" class="timeline-bar" id="videoTimeline" min="0" max="42" value="18" aria-label="视频巡检时间轴" />
+                  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+                    <div style="display:flex;gap:6px">
+                      <button class="wb-btn-brand" id="btnVideoPlay" type="button">▶ 播放巡检</button>
+                      <button class="wb-btn-soft" id="btnVideoRec" type="button">开始录制 MP4</button>
+                    </div>
+                    <span class="num" id="videoTimelineHint" style="font-size:11px;color:var(--ink-3)">异常关键帧：00:06 门未关 · 00:18 灯未关 · 00:29 风扇 4 帧确认</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="wb-card" style="display:flex;flex-direction:column;gap:8px;overflow-y:auto;min-height:0">
+                <strong style="font-size:13.5px">时间轴事件抓拍流</strong>
+                <div id="videoEventList" style="display:flex;flex-direction:column;gap:7px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRUST METRICS STRIP ================= -->
+  <section class="metrics-strip" aria-label="核心工程指标">
+    <div class="container">
+      <div class="metrics-grid">
+        <div class="metric-cell">
+          <div class="metric-num num">18.4<span>s</span></div>
+          <div class="metric-title">24 路 GPU 全校单轮巡检</div>
+          <div class="metric-desc">按需分片抓帧推理，可平滑扩展至 200 间教室不卡顿。</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num num">16 <span>Mbps</span></div>
+          <div class="metric-title">24 路并发低带宽占用</div>
+          <div class="metric-desc">RTSP H.265 按需拉流，关闭预览页面自动断流零浪费。</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num num">13 <span>类</span></div>
+          <div class="metric-title">高频教室设备成对识别</div>
+          <div class="metric-desc">门窗灯投影幕布空调成对互斥 + 吊扇 4 帧光流防误报。</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num num">0 <span>上云</span></div>
+          <div class="metric-title">100% 本地推理隐私闭环</div>
+          <div class="metric-desc">无需 Python，Windows 解压即用；远程中继仅转发界面不存图。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CORE CAPABILITIES BENTO GRID ================= -->
+  <section class="section-subtle" id="features">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">核心能力全景</span>
+        <h2 class="sec-h2">为教务电脑与校园内网而建，轻盈却足够硬核</h2>
+        <p class="sec-sub">承接 v3 独立绿色免安装体验，升级风格 D 全校巡检中台架构，兼顾日常值班巡楼与算法实验室测试。</p>
+      </div>
+
+      <div class="bento-grid-12">
+        <!-- Card 1 (7 col): Dual Inference Engine -->
+        <div class="feat-card span-7">
+          <div class="feat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2" /><rect x="9" y="9" width="6" height="6" /><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" /></svg>
+          </div>
+          <h3>无需 Python · CPU / GPU 双引擎一键切换</h3>
+          <p>内置 ONNX 与 PyTorch 两套实测权重，同时支持随时导入自训练 <code>.pt</code> / <code>.onnx</code> 模型，普通办公机也能直接开跑。</p>
+          <div class="engine-tabs">
+            <div class="engine-tab-bar" id="bentoEngineTabs">
+              <button class="eng-btn active" data-bento-eng="onnx" type="button">best.onnx · CPU 默认（~10 MB）</button>
+              <button class="eng-btn" data-bento-eng="pt" type="button">best.pt · GPU 加速（~5.5 MB）</button>
+            </div>
+            <div class="engine-detail-box" id="bentoEngineDesc">
+              <strong>默认开机即跑，兼容性最高：</strong>无需独立显卡与 CUDA 驱动，在任意 Windows 10/11 64 位教务台式机或笔记本上解压双击 <code>教室状态巡检器.exe</code> 即可启动巡检。
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 (5 col): Removable Offline Lab Plugin -->
+        <div class="feat-card span-5">
+          <div class="feat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22v-5" /><path d="M9 8V2" /><path d="M15 8V2" /><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" /></svg>
+          </div>
+          <h3>可拔除测试插件 · 生产与实验解耦</h3>
+          <p>照片批量巡检、视频拖放巡检、USB / DroidCam 手机摄像头实测均封装在 <code>plugins/offline_lab</code> 中。正式交付校园值班室时可一键拔除，回归零干扰纯生产监控中台。</p>
+          <div class="feat-visual-strip">
+            <span class="feat-mini-pill">证据图 + UTF-8 BOM CSV</span>
+            <span class="feat-mini-pill">标误报入难例库</span>
+            <span class="feat-mini-pill">Ctrl+V 粘贴即测</span>
+          </div>
+        </div>
+
+        <!-- Card 3 (4 col): RTSP / ONVIF -->
+        <div class="feat-card span-4">
+          <div class="feat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z" /><rect x="1" y="5" width="15" height="14" rx="2" /></svg>
+          </div>
+          <h3>海康 / 大华 / 宇视极速接入</h3>
+          <p>内置主流监控 RTSP 模板与 ONVIF 一键扫描，支持 ROI 屏蔽区与固定风扇区画框；看哪间拉哪间，关页自动断流。</p>
+        </div>
+
+        <!-- Card 4 (4 col): Secondary Recheck + Push -->
+        <div class="feat-card span-4">
+          <div class="feat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" /></svg>
+          </div>
+          <h3>二次复检 + 企微 / 钉钉推送</h3>
+          <p>连续两轮确认未关再触发告警推送，支持一键复制值班群通报文本，自动留存异常证据帧与审计记录。</p>
+        </div>
+
+        <!-- Card 5 (4 col): Offline HTML Report -->
+        <div class="feat-card span-4">
+          <div class="feat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /></svg>
+          </div>
+          <h3>单文件离线巡检报告导出</h3>
+          <p>一键导出自包含 HTML 巡检报表与 Excel 兼容 CSV，正常教室默认折叠、异常教室置顶，发给教务处双击即看。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INTERACTIVE 13-CLASS EQUIPMENT MATRIX ================= -->
+  <section class="section-light" id="classes">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">完整设备状态词表</span>
+        <h2 class="sec-h2">13 类教室设备状态，成对互斥判别，光流防误报</h2>
+        <p class="sec-sub">点击下方任意标签，右侧智慧教室视觉沙盒将实时高亮对应设备检测区域、互斥配对逻辑与置信度。</p>
+      </div>
+
+      <div class="filter-bar-row">
+        <div class="filter-pills" id="classFilterBar">
+          <button class="f-pill active" data-cfilter="all" type="button">全部 13 类</button>
+          <button class="f-pill" data-cfilter="alert" type="button">异常告警状态 (7)</button>
+          <button class="f-pill" data-cfilter="ok" type="button">正常关闭状态 (6)</button>
+          <button class="f-pill" data-cfilter="v4" type="button">v4.0 新增扩展 (7)</button>
+        </div>
+        <div class="seg-pills" id="matrixScenarioSwitch">
+          <button class="seg-btn active" data-scenario="night" type="button">晚自习清场异常场景</button>
+          <button class="seg-btn" data-scenario="closed" type="button">全校正常闭馆场景</button>
+        </div>
+      </div>
+
+      <div class="matrix-split">
+        <div class="class-cards-grid" id="classCardsGrid"></div>
+
+        <div class="vision-stage-wrap">
+          <div class="vision-hud">
+            <span style="display:inline-flex;align-items:center;gap:8px;font-weight:600">
+              <span class="live-pulse-dot"></span>
+              <span>教室设备视觉标定沙盒 · 悬停或点击左侧 13 类标签</span>
+            </span>
+            <span class="num" id="matrixActiveCode" style="color:#5EEAD4;font-weight:700">door_open</span>
+          </div>
+          <div class="vision-canvas-box" id="matrixVisionStage"></div>
+          <div class="vision-inspector-bar">
+            <div>
+              <div style="font-size:14px;font-weight:700" id="matrixDetailTitle">门未关 (door_open) · 异常告警</div>
+              <div style="font-size:12px;color:#94A3B8;margin-top:2px" id="matrixDetailDesc">识别教室前后门开启状态，与闭合态按「互斥容差」去重防双框。</div>
+            </div>
+            <span class="chip chip-alert num" id="matrixDetailBadge">互斥配对: door_closed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Frame Optical Flow Highlight -->
+      <div class="flow-callout">
+        <div>
+          <span class="chip chip-brand" style="margin-bottom:8px">抗干扰核心算法</span>
+          <h3 style="font-size:18px;font-weight:700;margin-bottom:6px">为什么吊扇不只靠单帧截图？—— 4 帧旋转光流二次确认</h3>
+          <p style="font-size:13.5px;color:var(--ink-2);line-height:1.68">
+            静止扇叶与走动人员、窗帘飘动极易造成单帧误报。系统在风扇 ROI 内连续抽取 4 帧，仅当检测到绕轴心稳定旋转的光流角位移场时才判定为 <code>fan</code> 运行中，大幅压低夜间误报。
+          </p>
+        </div>
+        <div class="flow-frames" aria-label="4 帧光流旋转确认示意">
+          <div class="flow-frame">
+            <span class="num" style="font-size:10.5px;color:#94A3B8">Frame 1 · 0°</span>
+            <svg width="46" height="46" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="rgba(45,212,191,0.35)" stroke-dasharray="3 3" /><g transform="rotate(0 24 24)"><line x1="10" y1="24" x2="38" y2="24" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" /><line x1="24" y1="10" x2="24" y2="38" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" /></g><circle cx="24" cy="24" r="3" fill="#2DD4BF" /></svg>
+            <span style="font-size:10.5px;color:#5EEAD4">采样基准</span>
+          </div>
+          <div class="flow-frame">
+            <span class="num" style="font-size:10.5px;color:#94A3B8">Frame 2 · 45°</span>
+            <svg width="46" height="46" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="rgba(45,212,191,0.45)" stroke-dasharray="3 3" /><g transform="rotate(35 24 24)"><line x1="10" y1="24" x2="38" y2="24" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" /><line x1="24" y1="10" x2="24" y2="38" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" /></g><circle cx="24" cy="24" r="3" fill="#2DD4BF" /></svg>
+            <span style="font-size:10.5px;color:#5EEAD4">角速度一致</span>
+          </div>
+          <div class="flow-frame">
+            <span class="num" style="font-size:10.5px;color:#94A3B8">Frame 3 · 90°</span>
+            <svg width="46" height="46" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="rgba(45,212,191,0.65)" stroke-dasharray="3 3" /><g transform="rotate(70 24 24)"><line x1="10" y1="24" x2="38" y2="24" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" /><line x1="24" y1="10" x2="24" y2="38" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" /></g><circle cx="24" cy="24" r="3" fill="#2DD4BF" /></svg>
+            <span style="font-size:10.5px;color:#5EEAD4">剔除线性平移</span>
+          </div>
+          <div class="flow-frame" style="border-color:rgba(244,63,94,0.6)">
+            <span class="num" style="font-size:10.5px;color:#FDA4AF">Frame 4 · 确认</span>
+            <svg width="46" height="46" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="#F43F5E" stroke-width="1.8" /><g class="fan-blades-spin"><line x1="10" y1="24" x2="38" y2="24" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" /><line x1="24" y1="10" x2="24" y2="38" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" /></g><circle cx="24" cy="24" r="3.5" fill="#F43F5E" /></svg>
+            <span style="font-size:10.5px;color:#FDA4AF;font-weight:700">触发风扇告警</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LOCAL + LAN + REMOTE ARCHITECTURE ================= -->
+  <section class="section-subtle" id="architecture">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">三端协同架构</span>
+        <h2 class="sec-h2">手机扫一下，在走廊就能查清哪间没关灯</h2>
+        <p class="sec-sub">本地推理引擎、校园局域网中台与跨网手机共享看板无缝衔接，全程守护校园监控数据隐私。</p>
+      </div>
+
+      <div class="arch-flow">
+        <div class="arch-card">
+          <span class="arch-step">STEP 01 · LOCAL ENGINE</span>
+          <div class="feat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg>
+          </div>
+          <h3>本地巡检主机</h3>
+          <ul class="arch-bullets">
+            <li>Windows 10/11 双击 <code>.exe</code> 免装 Python 启动</li>
+            <li>接入既有 RTSP 摄像头、本地照片视频或 DroidCam</li>
+            <li><code>best.onnx</code> / <code>best.pt</code> 100% 本地推理，原始画面不出校</li>
+          </ul>
+        </div>
+
+        <div class="arch-conn" aria-hidden="true">
+          <span class="arch-arrow-pill">→</span>
+        </div>
+
+        <div class="arch-card">
+          <span class="arch-step">STEP 02 · LAN HUB</span>
+          <div class="feat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0" /><path d="M1.42 9a16 16 0 0 1 21.16 0" /><path d="M8.53 16.11a6 6 0 0 1 6.95 0" /><line x1="12" y1="20" x2="12.01" y2="20" /></svg>
+          </div>
+          <h3>校园局域网共享</h3>
+          <ul class="arch-bullets">
+            <li>内嵌轻量看板服务（每 2 秒自动刷新）</li>
+            <li>独立口令牌 <code>?key=******</code> 鉴权，本地加密存储</li>
+            <li>同 Wi-Fi / 热点下手机浏览器直连，点击放大看证据图</li>
+          </ul>
+        </div>
+
+        <div class="arch-conn" aria-hidden="true">
+          <span class="arch-arrow-pill">→</span>
+        </div>
+
+        <div class="arch-card">
+          <span class="arch-step">STEP 03 · REMOTE MOBILE</span>
+          <div class="feat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" /><line x1="12" y1="18" x2="12.01" y2="18" /></svg>
+          </div>
+          <h3>跨网远程扫码看板</h3>
+          <ul class="arch-bullets">
+            <li>一键开启「远程查看」，自动生成外网地址与二维码</li>
+            <li>支持「添加到手机主屏幕」，不在校内 Wi-Fi 也能随时巡楼</li>
+            <li>中继服务仅转发 Web 界面，<strong>零图像落盘存储</strong>，关闭程序即断开</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mobile-banner-card">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <span class="chip chip-ok">实时同步上方中台状态</span>
+            <strong style="font-size:16px">体验手机局域网 / 远程共享看板</strong>
+          </div>
+          <p style="font-size:13.5px;color:var(--ink-2)">你在顶部中台里做过的「确认异常」或「标为误报」，会立即反映在手机预览屏的异常清单中。</p>
+        </div>
+        <button class="btn-dark-pill" id="archMobilePreviewBtn" type="button">
+          打开手机看板实机预览
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= OFFICIAL DOWNLOAD CENTER ================= -->
+  <section class="download-section" id="download">
+    <div class="download-top-glow" aria-hidden="true"></div>
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">下载与快速部署</span>
+        <h2 class="sec-h2">解压即用，零环境配置</h2>
+        <p class="sec-sub">提供 Windows 10/11 64 位独立绿色成品包，全部源码与更新记录同步托管于 GitHub。</p>
+      </div>
+
+      <div class="download-grid">
+        <div class="dl-primary-card">
+          <div class="dl-badge-row">
+            <span class="chip chip-brand">官方推荐 · v4.0 / v3.x 稳定版</span>
+            <span class="yellow-inline-pill">免装 Python · 双权重内置 ✦</span>
+          </div>
+
+          <div>
+            <h3 style="font-size:24px;font-weight:800;letter-spacing:-0.02em">Windows 一键运行成品包 (.exe)</h3>
+            <p style="font-size:14.5px;color:var(--ink-2);margin-top:8px;line-height:1.68">
+              完整打包 <code>教室状态巡检器.exe</code>、<code>_internal</code> 独立运行时与 <code>models</code>（含 <code>best.onnx</code> CPU 默认权重与 <code>best.pt</code> GPU 加速权重），纯离线环境开箱即用。
+            </p>
+          </div>
+
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:4px">
+            <button class="btn-dark-pill" id="dlSectionOpenModalBtn" style="height:50px;padding:0 30px;font-size:15px" type="button">
+              <span>查看目录说明并下载</span>
+            </button>
+            <a href="https://github.com/frank2005817/classroom-inspector/releases" target="_blank" rel="noopener noreferrer" class="wb-btn-soft" style="height:44px;padding:0 18px;border-radius:999px;font-size:13.5px">
+              GitHub Releases 直达 ↗
+            </a>
+          </div>
+
+          <div class="dl-steps-strip">
+            <div><strong>① 完整解压</strong>保留 <code>_internal</code> 与 <code>models</code> 同目录</div>
+            <div><strong>② 双击启动</strong>运行 <code>教室状态巡检器.exe</code> 自动加载</div>
+            <div><strong>③ 巡检与共享</strong>开跑轮巡，点「手机查看」扫码即看</div>
+          </div>
+        </div>
+
+        <div class="dl-side-col">
+          <div class="dl-sub-card">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <strong style="font-size:17px">GitHub 开源仓库</strong>
+              <span class="chip chip-muted num">classroom-inspector</span>
+            </div>
+            <p style="font-size:13.5px;color:var(--ink-2);line-height:1.6">
+              获取完整源码、网页原型、自定义数据集训练配置与服务器部署脚本，随时拉取最新更新。
+            </p>
+            <div class="cmd-box">
+              <code id="gitCloneCmd">git clone https://github.com/frank2005817/classroom-inspector.git</code>
+              <button class="cmd-copy-btn" data-copy-target="gitCloneCmd" type="button">复制</button>
+            </div>
+            <a href="https://github.com/frank2005817/classroom-inspector" target="_blank" rel="noopener noreferrer" class="wb-btn-soft" style="height:38px;border-radius:999px;justify-content:center;font-size:13px">
+              访问 GitHub 仓库 ↗
+            </a>
+          </div>
+
+          <div class="dl-spec-card">
+            <strong style="font-size:14.5px;margin-bottom:2px">运行环境与部署规格</strong>
+            <div class="spec-kv"><span>操作系统</span><span>Windows 10 / 11 (64 位)</span></div>
+            <div class="spec-kv"><span>CPU / GPU 权重</span><span class="num">best.onnx (10MB) / best.pt (5.5MB)</span></div>
+            <div class="spec-kv"><span>网络依赖</span><span>纯离线可用 · 局域网/中继可选</span></div>
+            <div class="spec-kv"><span>错误日志路径</span><span class="num">%LOCALAPPDATA%\教室状态巡检器\错误.log</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ACCORDION ================= -->
+  <section class="section-subtle" id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">常见问题</span>
+        <h2 class="sec-h2">部署、硬件与隐私相关解答</h2>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item open">
+          <button class="faq-q" type="button" aria-expanded="true"><span>为什么不能只复制 教室状态巡检器.exe 一个文件？</span><span class="faq-plus">+</span></button>
+          <div class="faq-a">成品包采用了独立目录打包架构，Python 运行时和 AI 依赖库全部存放在 <code>_internal</code> 文件夹，默认识别模型存放在 <code>models</code> 文件夹。搬移到其他电脑时，请将整个解压后的文件夹一并拷贝，再双击 <code>教室状态巡检器.exe</code> 启动。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>教务室电脑没有独立显卡，也能顺畅运行吗？</span><span class="faq-plus">+</span></button>
+          <div class="faq-a">可以。首次启动默认使用 <code>models\best.onnx</code>（CPU 推理模式），无需显卡与 CUDA 驱动，兼容性最好。若部署在带 NVIDIA 独立显卡的主机上，在界面左侧点「换模型」切到 <code>models\best.pt</code> 即可开启 GPU 批量加速，24 间教室轮巡低至 18.4 秒。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>手机局域网打不开「手机查看」地址怎么办？</span><span class="faq-plus">+</span></button>
+          <div class="faq-a">请确认两点：① 手机与运行巡检器的电脑连接在同一个校园 Wi-Fi（或手机连电脑热点）；② 检查 Windows 防火墙是否放行了「教室状态巡检器」在专用网络下的通信。若需跨网络查看，可直接启用右上角「远程查看」扫码访问。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>开启「远程查看」时，教室监控画面会上传保存到云端吗？</span><span class="faq-plus">+</span></button>
+          <div class="faq-a">不会。远程中继服务器只负责转发加密网页通道，不保存任何教室图片或视频帧；程序关闭或在弹窗里点击「停止远程」后连接立即断开，所有识别与取证数据始终 100% 保留在校园本地主机。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>没有监控摄像头时，如何提前测试模型准确率？</span><span class="faq-plus">+</span></button>
+          <div class="faq-a">直接使用内置的 <code>offline_lab</code> 离线测试插件即可：支持批量导入教室照片/文件夹、拖拽 MP4 录像逐帧分析，还可以用手机安装 DroidCam 充当无线摄像头进行实景实时检测。正式交付校园值班室后，可将测试插件一键拔除。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>后续用 X-AnyLabeling 标完新数据后，能直接替换成自己的新权重吗？</span><span class="faq-plus">+</span></button>
+          <div class="faq-a">完全支持。只要按统一的 13 类标签词表（<code>door_open</code> 至 <code>fan</code>）训练并导出新的 <code>.pt</code> 或 <code>.onnx</code> 权重，放入 <code>models</code> 目录或在软件界面中点「换模型」选择即可无缝升级识别能力。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLEAN OFFICIAL FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="nav-brand" style="margin-bottom:12px">
+            <span class="brand-mark">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round">
+                <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" />
+                <rect x="7.5" y="8.5" width="9" height="7" rx="1.6" />
+              </svg>
+            </span>
+            <span class="brand-words">
+              <span class="brand-en">CLASSGUARD</span>
+              <span class="brand-cn">教室状态巡检器 v4.0</span>
+            </span>
+          </div>
+          <p style="font-size:13px;color:var(--ink-3);max-width:320px;line-height:1.68">
+            全场景智慧教室 AI 状态巡检中台。让每一间教室的门窗、灯具、投影、空调与风扇状态清晰可见，守护校园节能与安全闭环。
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>产品导航</h4>
+          <ul>
+            <li><a href="#showcase">交互中台演示</a></li>
+            <li><a href="#features">双引擎与离线插件</a></li>
+            <li><a href="#classes">13 类识别词表</a></li>
+            <li><a href="#architecture">局域网与远程看板</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>下载与部署</h4>
+          <ul>
+            <li><a href="#download">Windows 独立绿色包</a></li>
+            <li><a href="https://github.com/frank2005817/classroom-inspector/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a></li>
+            <li><a href="#faq">部署常见问题</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>开源仓库</h4>
+          <ul>
+            <li><a href="https://github.com/frank2005817/classroom-inspector" target="_blank" rel="noopener noreferrer">frank2005817/classroom-inspector</a></li>
+            <li><a href="https://github.com/frank2005817/classroom-inspector/issues" target="_blank" rel="noopener noreferrer">提交反馈与建议</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 ClassGuard 教室状态巡检器 · 智慧教室状态智能巡检中台 v4.0</span>
+        <div class="theme-pill-group" role="group" aria-label="页脚主题色切换">
+          <button class="theme-btn active" data-theme-trigger="d1" type="button"><span class="sw-dot" style="background:#0D9488"></span>碧玉</button>
+          <button class="theme-btn" data-theme-trigger="d2" type="button"><span class="sw-dot" style="background:#4F46E5"></span>深靛</button>
+          <button class="theme-btn" data-theme-trigger="d3" type="button"><span class="sw-dot" style="background:#EA580C"></span>暖砂</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL 1: DOWNLOAD & QUICKSTART ================= -->
+  <div class="modal-backdrop" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="dlModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <span class="chip chip-brand" style="margin-bottom:6px">Windows 10 / 11 64 位独立绿色版</span>
+          <h3 id="dlModalTitle" style="font-size:20px;font-weight:800">下载教室状态巡检器 · 目录与快速上手</h3>
+        </div>
+        <button class="modal-close" data-close-modal="downloadModal" type="button" aria-label="关闭弹窗">×</button>
+      </div>
+
+      <pre class="code-tree">教室状态巡检器/
+├── 教室状态巡检器.exe    ← 主程序（Windows 10/11 64位，双击直接运行）
+├── _internal/           ← 内置独立运行库（免装 Python 与依赖）
+├── inspector.db         ← 本地 SQLite 巡检记录库
+└── models/
+    ├── best.onnx        ← ~10 MB · 默认 CPU 推理（最佳兼容性）
+    └── best.pt          ← ~5.5 MB · GPU 加速推理（支持自定义权重）</pre>
+
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="seg-pills" id="modalEngineSwitch" style="align-self:flex-start">
+          <button class="seg-btn active" data-meng="cpu" type="button">CPU 默认模式 (best.onnx)</button>
+          <button class="seg-btn" data-meng="gpu" type="button">GPU 加速模式 (best.pt)</button>
+        </div>
+        <div id="modalEngineTip" style="font-size:13px;color:var(--ink-2);background:#F8FAFC;border:1px solid #E2E8F0;padding:12px 14px;border-radius:11px;line-height:1.62">
+          首次双击启动默认加载 <code>models\best.onnx</code>，无需独显与 CUDA，兼容性最好；拷贝到其他机器时请务必连同 <code>_internal</code> 与 <code>models</code> 一起复制。
+        </div>
+      </div>
+
+      <div class="cmd-box">
+        <code id="modalCloneCmd">git clone https://github.com/frank2005817/classroom-inspector.git</code>
+        <button class="cmd-copy-btn" data-copy-target="modalCloneCmd" type="button">复制克隆命令</button>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px;padding-top:4px">
+        <button class="wb-btn-soft" data-close-modal="downloadModal" id="modalGoShowcaseBtn" style="height:40px;padding:0 16px;border-radius:999px" type="button">先体验上方在线中台</button>
+        <a href="https://github.com/frank2005817/classroom-inspector/releases" target="_blank" rel="noopener noreferrer" class="btn-dark-pill" style="height:42px;font-size:14px;padding:0 24px">
+          前往 GitHub Releases 下载 ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: MOBILE / REMOTE DASHBOARD PREVIEW ================= -->
+  <div class="modal-backdrop" id="mobileModal" role="dialog" aria-modal="true" aria-labelledby="mobileModalTitle">
+    <div class="modal-dialog" style="max-width:780px">
+      <div class="modal-head">
+        <div>
+          <span class="chip chip-ok" style="margin-bottom:6px">实时同步中台状态</span>
+          <h3 id="mobileModalTitle" style="font-size:20px;font-weight:800">手机局域网 / 跨网远程共享看板</h3>
+        </div>
+        <button class="modal-close" data-close-modal="mobileModal" type="button" aria-label="关闭弹窗">×</button>
+      </div>
+
+      <div class="mobile-modal-grid">
+        <div style="display:flex;flex-direction:column;gap:13px">
+          <div class="seg-pills" id="mobileModeSwitch" style="align-self:flex-start">
+            <button class="seg-btn active" data-mmode="lan" type="button">局域网直连（手机查看）</button>
+            <button class="seg-btn" data-mmode="remote" type="button">跨网远程（远程查看）</button>
+          </div>
+
+          <div class="cmd-box">
+            <code id="mobileUrlDisplay">http://192.168.x.x:8765/?key=******</code>
+            <button class="cmd-copy-btn" data-copy-target="mobileUrlDisplay" type="button">复制地址</button>
+          </div>
+
+          <ul class="arch-bullets" id="mobileModeBullets">
+            <li>每 2 秒自动刷新统计、异常列表、证据图与实时画面</li>
+            <li><code>?key=******</code> 独立口令鉴权，保存在本地配置不外泄</li>
+            <li>100% 校园局域网本地运行，零图像上传云端</li>
+          </ul>
+
+          <div style="display:flex;align-items:center;gap:14px;padding:12px;border-radius:13px;background:#F8FAFC;border:1px solid #E2E8F0">
+            <svg width="74" height="74" viewBox="0 0 74 74" aria-label="手机扫码示意二维码" style="background:#FFFFFF;padding:5px;border-radius:9px;border:1px solid #E2E8F0">
+              <rect x="4" y="4" width="18" height="18" rx="2" fill="none" stroke="#111827" stroke-width="3.5" /><rect x="9" y="9" width="8" height="8" fill="#111827" />
+              <rect x="52" y="4" width="18" height="18" rx="2" fill="none" stroke="#111827" stroke-width="3.5" /><rect x="57" y="9" width="8" height="8" fill="#111827" />
+              <rect x="4" y="52" width="18" height="18" rx="2" fill="none" stroke="#111827" stroke-width="3.5" /><rect x="9" y="57" width="8" height="8" fill="#111827" />
+              <rect x="29" y="6" width="5" height="5" fill="#111827" /><rect x="38" y="6" width="5" height="10" fill="#111827" /><rect x="29" y="16" width="10" height="5" fill="#111827" />
+              <rect x="6" y="29" width="10" height="5" fill="#111827" /><rect x="22" y="29" width="10" height="10" fill="var(--brand)" /><rect x="38" y="29" width="8" height="5" fill="#111827" /><rect x="52" y="29" width="16" height="5" fill="#111827" />
+              <rect x="6" y="39" width="6" height="6" fill="#111827" /><rect x="36" y="40" width="10" height="6" fill="#111827" /><rect x="52" y="40" width="6" height="12" fill="#111827" /><rect x="63" y="40" width="6" height="6" fill="#111827" />
+              <rect x="29" y="52" width="12" height="5" fill="#111827" /><rect x="29" y="62" width="6" height="7" fill="#111827" /><rect x="42" y="58" width="12" height="11" fill="#111827" /><rect x="60" y="56" width="9" height="13" fill="#111827" />
+            </svg>
+            <div style="font-size:12.5px;color:var(--ink-2);line-height:1.58">
+              <strong style="color:var(--ink);display:block;margin-bottom:2px">扫码即开 · 建议添加到主屏幕</strong>
+              首次用手机浏览器打开后选择「添加到主屏幕」，值班老师巡楼时点桌面图标即可随时查看。
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Synced Phone Mockup -->
+        <div class="phone-frame" aria-label="手机端实时巡检预览屏">
+          <div class="phone-notch"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:11.5px;padding-bottom:6px;border-bottom:1px solid #E2E8F0">
+            <strong>教室状态移动看板</strong>
+            <span style="display:inline-flex;align-items:center;gap:4px;color:var(--ok-text);font-weight:700"><span style="width:6px;height:6px;border-radius:50%;background:#10B981"></span>2s 刷新</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+            <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;padding:8px 10px">
+              <div style="font-size:10.5px;color:var(--ink-3)">异常教室</div>
+              <div class="num" style="font-size:20px;font-weight:800;color:var(--alert)" id="phoneAbnormalCount">3 间</div>
+            </div>
+            <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;padding:8px 10px">
+              <div style="font-size:10.5px;color:var(--ink-3)">在线通道</div>
+              <div class="num" style="font-size:20px;font-weight:800;color:var(--ok-text)">24/24</div>
+            </div>
+          </div>
+          <div id="phoneIssueList" style="display:flex;flex-direction:column;gap:6px;max-height:215px;overflow-y:auto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOBAL TOAST -->
+  <div class="global-toast" id="globalToast" role="status" aria-live="polite"></div>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
